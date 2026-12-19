@@ -1,0 +1,2 @@
+{"name":"FamilyBlocks","short_name":"FamilyBlocks","lang":"de","start_url":"./","scope":"./","display":"standalone","background_color":"#2b1d3a","theme_color":"#2b1d3a",
+"icons":[{"src":"icons/192.png","sizes":"192x192","type":"image/png"},{"src":"icons/512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

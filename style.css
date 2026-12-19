@@ -1,0 +1,55 @@
+:root { --bg:#2b1d3a; --deep:#1a1228; --line:#4d3a63; --cream:#fff1d6; --soft:#cdb9d8; --gold:#f2b63c; --coral:#ef6f5e;
+  font:600 17px/1.45 "Trebuchet MS","Avenir Next",system-ui,sans-serif; color:var(--cream); color-scheme:dark; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html,body { height:100%; margin:0; background:var(--bg); }
+body { overflow-x:hidden; -webkit-tap-highlight-color:transparent; }
+canvas { image-rendering:pixelated; display:block; }
+button,input,select { font:inherit; color:inherit; }
+button { min-height:48px; padding:8px 18px; border:2px dashed var(--soft); border-radius:6px; background:#3b2a50; cursor:pointer; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+button:hover { background:#483460; } button:active { transform:translateY(2px); }
+button.main { background:var(--gold); color:#2b1d3a; border-color:#7d5410; }
+button.quiet { background:none; border-color:transparent; text-decoration:underline; }
+:focus-visible { outline:3px solid var(--cream); outline-offset:2px; }
+.screen { width:min(420px,100%); min-height:100%; margin:auto; padding:28px 20px calc(28px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:16px; justify-content:center; }
+h1 { margin:0 0 12px; } #logo { width:100%; height:auto; }
+h2,p { margin:0; }
+.field { display:block; } .field input { width:100%; margin-top:4px; }
+input:not([type=range],[type=checkbox]),select { min-height:48px; padding:8px 12px; background:var(--deep); border:2px solid var(--line); border-radius:6px; }
+input[type=range],input[type=checkbox] { accent-color:var(--gold); } input[type=checkbox] { width:20px; height:20px; margin-right:8px; vertical-align:-4px; }
+.stack { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; } .join { display:flex; gap:8px; } .join input { flex:1; min-width:0; text-transform:uppercase; }
+.note { color:var(--soft); min-height:1.45em; }
+details { border-top:2px dashed var(--line); padding-top:12px; } summary { cursor:pointer; }
+details label,details p { display:block; margin-top:12px; font-weight:400; }
+#lobby { text-align:center; } #qr { width:205px; height:205px; margin:0 auto; border-radius:6px; } .code { font-size:46px; letter-spacing:.14em; color:var(--gold); line-height:1; user-select:all; }
+
+#play { height:100dvh; display:grid; gap:8px; padding:calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+  grid-template:"info" auto "rival" auto "stage" minmax(0,1fr) "keys" auto / minmax(0,1fr); touch-action:none; overflow:hidden; }
+#info { grid-area:info; display:flex; gap:12px; align-items:center; justify-content:space-between; }
+.stat span { display:block; font-size:13px; color:var(--soft); line-height:1.2; } .stat b { font-size:21px; line-height:1.1; font-variant-numeric:tabular-nums; }
+#next { width:54px; height:36px; } #pause { min-width:48px; padding:0; }
+#stage { grid-area:stage; position:relative; display:flex; gap:6px; align-items:center; justify-content:center; min-width:0; min-height:0; }
+#board { outline:3px solid var(--line); flex:none; }
+#bar { width:10px; background:var(--deep); position:relative; flex:none; } #bar i { position:absolute; inset:auto 0 0; background:var(--coral); }
+#rival { grid-area:rival; } #rivalBoard { display:none; }
+.versus { display:flex; gap:12px; justify-content:space-between; font-size:15px; } .versus b { overflow:hidden; text-overflow:ellipsis; } .versus span { color:var(--soft); white-space:nowrap; } #wins { color:var(--gold); }
+.solo #rival,.solo #bar { display:none; } .duel #scoreBox { display:none; }
+#overlay { position:absolute; inset:0; margin:auto; width:min(290px,92%); height:max-content; padding:20px; text-align:center; background:var(--bg); border:2px dashed var(--soft); border-radius:8px; display:grid; gap:12px; }
+#overlay strong { font-size:24px; line-height:1.2; } #overlay.count { background:none; border:0; } #overlay.count strong { font-size:90px; color:var(--gold); text-shadow:0 5px 0 var(--deep); }
+#keys { grid-area:keys; display:grid; grid-template-columns:repeat(6,1fr); gap:8px; max-width:560px; width:100%; margin:auto; }
+#keys button { min-height:60px; padding:0; font-size:24px; touch-action:none; grid-column:span 2; border-style:solid; border-color:var(--line); }
+#keys .turn { background:var(--gold); color:#2b1d3a; }
+.swipe #keys { display:none; }
+@media (hover:hover) and (pointer:fine) { #keys { display:none; } }
+@media (min-width:700px) {
+  #play { grid-template:"info stage rival" minmax(0,1fr) "keys keys keys" auto / minmax(120px,1fr) auto minmax(120px,1fr); gap:12px 28px; padding:20px; }
+  #info { flex-direction:column; align-items:flex-end; justify-content:center; text-align:right; gap:22px; } #next { width:90px; height:60px; } .stat b { font-size:30px; } .stat span { font-size:15px; }
+  #rival { align-self:center; } .versus { flex-direction:column; gap:2px; margin-bottom:12px; } #rivalBoard { display:block; width:min(165px,100%); outline:2px solid var(--line); } #bar { display:none; }
+  .solo #rival { display:block; visibility:hidden; }
+}
+@media (max-height:480px) and (min-width:560px) {
+  #play { grid-template:"info stage keys" minmax(0,1fr) "rival stage keys" auto / minmax(90px,1fr) auto minmax(200px,1.4fr); gap:8px 16px; padding:8px 16px; }
+  #info { flex-direction:column; align-items:flex-end; justify-content:center; text-align:right; gap:4px; } #next { width:54px; height:36px; } .stat b { font-size:19px; }
+  #rivalBoard { display:none; } #bar { display:block; } .versus { flex-direction:column; gap:0; margin:0; text-align:right; } #keys { align-self:center; }
+}
+@media (prefers-reduced-motion:reduce) { button:active { transform:none; } }

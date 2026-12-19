@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FamilyBlocks</title>
+<meta name="description" content="Fallblock-Duell für die Familie">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2b1d3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png">
+<link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <h1><canvas id="logo" role="img" aria-label="FamilyBlocks"></canvas></h1>
+  <label class="field">Dein Spitzname<input id="name" maxlength="12" autocomplete="off" spellcheck="false"></label>
+  <label class="field">Starttempo <output id="speedOut"></output><input id="speed" type="range" min="0" max="9"></label>
+  <div class="stack">
+    <button id="create" class="main">Duell eröffnen</button>
+    <form id="joinForm" class="join"><input id="code" aria-label="Raumcode" placeholder="Raumcode" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false"><button>Beitreten</button></form>
+    <button id="solo">Allein üben</button>
+  </div>
+  <p id="homeNote" class="note" role="status"></p>
+  <details>
+    <summary>Einstellungen</summary>
+    <label><input type="checkbox" id="fives"> Große Steine mit 5 Kästchen</label>
+    <label><input type="checkbox" id="ghost"> Landehilfe anzeigen</label>
+    <label><input type="checkbox" id="music"> Musik</label>
+    <label><input type="checkbox" id="sfx"> Effekte</label>
+    <label>Touch-Steuerung <select id="touch"><option value="keys">Tasten</option><option value="swipe">Wischen</option></select></label>
+  </details>
+  <details>
+    <summary>So wird gespielt</summary>
+    <p>Fülle ganze Reihen, dann verschwinden sie. Im Duell schicken 2 Reihen auf einmal 1 Störreihe, 3 schicken 2 und 4 oder mehr schicken 4.</p>
+    <p>Eine Runde gewinnt, wer länger durchhält oder zuerst 30 Reihen räumt. Drei Runden gewinnen das Match.</p>
+    <p><b>Tastatur:</b> ← → bewegen, ↑ oder X drehen, Y oder Z zurückdrehen, ↓ schneller, Leertaste fallen lassen, P Pause.</p>
+    <p><b>Wischen:</b> seitlich ziehen bewegt, tippen dreht, langsam nach unten ziehen beschleunigt, schnell nach unten wischen lässt fallen.</p>
+  </details>
+</main>
+
+<main id="lobby" class="screen" hidden>
+  <h2>Duell</h2>
+  <p>Raumcode</p>
+  <p id="roomCode" class="code"></p>
+  <canvas id="qr" role="img" aria-label="QR-Code zum Beitreten" hidden></canvas>
+  <button id="share">Link kopieren</button>
+  <p id="lobbyNote" class="note" role="status"></p>
+  <button id="start" class="main" hidden>Los geht’s</button>
+  <button id="leaveLobby" class="quiet">Zurück</button>
+</main>
+
+<main id="play" hidden>
+  <aside id="info">
+    <div class="stat next"><span>Nächster</span><canvas id="next" width="60" height="40"></canvas></div>
+    <div class="stat"><span>Reihen</span><b id="lines">0</b></div>
+    <div class="stat"><span>Tempo</span><b id="pace">0</b></div>
+    <div class="stat" id="scoreBox"><span>Punkte</span><b id="score">0</b></div>
+    <button id="pause" aria-label="Pause">II</button>
+  </aside>
+  <section id="stage">
+    <canvas id="board" width="110" height="190" aria-label="Spielfeld"></canvas>
+    <div id="bar" aria-hidden="true"><i></i></div>
+    <div id="overlay" role="status" hidden></div>
+  </section>
+  <aside id="rival">
+    <div class="versus"><b id="rivalName"></b><span id="rivalLines"></span><span id="wins"></span></div>
+    <canvas id="rivalBoard" width="110" height="190" aria-label="Feld des Gegners"></canvas>
+  </aside>
+  <nav id="keys" aria-label="Steuerung">
+    <button data-k="left" aria-label="Links">◀</button>
+    <button data-k="right" aria-label="Rechts">▶</button>
+    <button data-k="down" aria-label="Schneller">▼</button>
+    <button data-k="drop" aria-label="Fallen lassen">⤓</button>
+    <button data-k="ccw" aria-label="Zurückdrehen">↺</button>
+    <button data-k="cw" class="turn" aria-label="Drehen">↻</button>
+  </nav>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
