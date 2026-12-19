@@ -11,7 +11,8 @@ test('gleicher Startwert ergibt gleiche Steinfolge', () => {
   assert.deepEqual(take(sequence(42, true), 300), take(sequence(42, true), 300));
 });
 test('5er lassen sich abschalten und werden sonst häufiger', () => {
-  assert.ok(take(sequence(1, false), 500).every(id => id <= 5));
+  const easy = take(sequence(1, false), 4000), beams = easy.filter(id => id === 10).length / 4000;
+  assert.ok(easy.every(id => id <= 5 || id === 10)); assert.ok(beams > 0.05 && beams < 0.1, String(beams));
   const many = take(sequence(1, true), 4000).filter(id => id > 5).length / 4000;
   assert.ok(many > 0.28 && many < 0.4, String(many));
 });

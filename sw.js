@@ -1,5 +1,5 @@
 // Netz zuerst, sonst Zwischenspeicher: immer aktuell, offline trotzdem spielbar.
-const CACHE = 'familyblocks-2';
+const CACHE = 'familyblocks-3';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest', 'icons/180.png', 'icons/192.png', 'icons/512.png',
   ...['main', 'engine', 'duel', 'net', 'config', 'qr', 'render', 'audio'].map(f => `js/${f}.js`)];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));

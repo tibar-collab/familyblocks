@@ -5,11 +5,11 @@ export const GARBAGE = 11;
 
 // Eigener Steinsatz: 3, 4 und 5 Kästchen. `w` ist die Häufigkeit innerhalb der Gruppe.
 export const PIECES = [
-  { name: 'Steg',     w: 2, m: ['000', '111', '000'] },
-  { name: 'Ecke',     w: 3, m: ['10', '11'] },
-  { name: 'Haken',    w: 3, m: ['001', '111', '000'] },
-  { name: 'Griff',    w: 3, m: ['100', '111', '000'] },
-  { name: 'Kissen',   w: 2, m: ['11', '11'] },
+  { name: 'Steg',     w: 1, m: ['000', '111', '000'] },
+  { name: 'Ecke',     w: 2, m: ['10', '11'] },
+  { name: 'Haken',    w: 4, m: ['001', '111', '000'] },
+  { name: 'Griff',    w: 4, m: ['100', '111', '000'] },
+  { name: 'Kissen',   w: 4, m: ['11', '11'] },
   { name: 'Sessel',   w: 3, m: ['110', '111', '000'] },
   { name: 'Sofa',     w: 3, m: ['011', '111', '000'] },
   { name: 'Wanne',    w: 2, m: ['101', '111', '000'] },
@@ -32,6 +32,8 @@ export function sequence(seed, fives) {
   const rand = rng(seed);
   let n = 0, last = -1;
   const pick = () => {
+    // Der lange Balken kommt auch ohne die übrigen großen Steine ab und zu.
+    if (!fives && rand() < 0.08) return PIECES[9];
     const five = fives && rand() < Math.min(0.08 + n * 0.003, 0.35);
     const group = PIECES.filter(p => p.five === five);
     let r = rand() * group.reduce((s, p) => s + p.w, 0);

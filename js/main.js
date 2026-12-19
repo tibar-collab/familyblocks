@@ -8,7 +8,7 @@ import * as audio from './audio.js';
 const $ = id => document.getElementById(id);
 const KEY = 'familyblocks';
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
-const set = { name: '', speed: 2, fives: true, ghost: true, music: true, sfx: true, touch: 'keys', best: 0, ...saved };
+const set = { name: '', speed: 2, fives: false, ghost: true, music: true, sfx: true, touch: 'keys', best: 0, ...saved };
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(set)); } catch { /* privater Modus */ } };
 
 let mode = null, game = null, duel = null, room = '', paused = false, counted = false, joinedAt = 0;
